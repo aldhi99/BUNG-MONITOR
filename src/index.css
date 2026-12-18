@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Nilai awal; App menimpanya dengan warna dari pengaturan (lib/appearance.ts). */
+:root {
+  --bg: #0b0c10;
+  --fg: #f1f5f9;
+  --muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.12);
+  --track: rgba(255, 255, 255, 0.14);
+  --field: rgba(0, 0, 0, 0.35);
+  --card-glass: rgba(255, 255, 255, 0.07);
+  --card-solid: #15171d;
+  --accent: #f26b3a;
+  --ok: #22c55e;
+  --bad: #f97316;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+input,
+td {
+  user-select: text;
+}
+
+/* Scrollbar tipis dan konsisten di semua area yang bisa di-scroll, mengikuti warna tema. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--fg) 24%, transparent) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--fg) 24%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--fg) 42%, transparent);
+  background-clip: padding-box;
+}
+
+/* Area scroll: gutter dicadangkan agar konten tidak bergeser saat scrollbar muncul/hilang. */
+.scroll-area {
+  scrollbar-gutter: stable;
+}
+
+/* Dibungkus @layer components agar utilitas Tailwind (mis. py-2.5, p-4) tetap bisa menimpanya. */
+@layer components {
+  /* Kartu: bentuk sama untuk semua template, hanya permukaannya yang berbeda. */
+  .panel {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1rem;
+    background: var(--card-solid);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  [data-template="glass"] .panel {
+    background: var(--card-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  }
+
+  /* Panel yang harus selalu opak (mis. Pengaturan), walau template Glass aktif. */
+  [data-template] .panel.panel-solid {
+    background: var(--card-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Field input dan select. */
+  .field {
+    border: 1px solid var(--border);
+    background: var(--field);
+    color: var(--fg);
+    border-radius: 0.5rem;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+}
