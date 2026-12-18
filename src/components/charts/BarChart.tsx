@@ -1,7 +1,8 @@
 interface BarChartProps {
   /** Nilai dalam persen (0–100). */
   values: number[];
-  height?: number;
+  /** Tinggi area batang; bisa angka (px) atau nilai CSS seperti `"100%"`. */
+  height?: number | string;
   accent?: string;
 }
 
@@ -15,8 +16,8 @@ export function BarChart({ values, height = 150, accent = "var(--accent)" }: Bar
   const showLabels = values.length <= 16;
 
   return (
-    <div className="flex flex-col gap-1">
-      <div className="flex items-end gap-1.5" style={{ height }}>
+    <div className="flex h-full min-h-0 flex-col gap-1">
+      <div className="flex min-h-0 flex-1 items-end gap-1.5" style={{ height }}>
         {values.map((value, i) => {
           const clamped = Math.min(Math.max(value, 0), 100);
           return (
@@ -34,7 +35,7 @@ export function BarChart({ values, height = 150, accent = "var(--accent)" }: Bar
         })}
       </div>
       {showLabels && (
-        <div className="flex gap-1.5">
+        <div className="flex shrink-0 gap-1.5">
           {values.map((_, i) => (
             <span key={i} className="flex-1 text-center text-[9px]" style={{ color: "var(--muted)" }}>
               C{i}

@@ -71,8 +71,8 @@ export function DashboardLayout({
 
       <nav className="panel relative z-40 m-3 mb-0 flex items-center gap-4 py-2.5">
         <img src={bmLogo} alt="" aria-hidden className="h-7 w-7 shrink-0 rounded-lg object-cover" />
-        <span className="text-sm font-semibold tracking-wide">{APP_NAME}</span>
-        <span className="hidden min-w-0 truncate text-xs md:block" style={{ color: "var(--muted)" }}>
+        <span className="min-w-0 truncate text-sm font-semibold tracking-wide">{APP_NAME}</span>
+        <span className="hidden min-w-0 truncate text-xs lg:block" style={{ color: "var(--muted)" }}>
           {snapshot ? `${snapshot.hostname} · ${snapshot.os}` : "Menunggu data…"}
         </span>
         <div className="ml-auto flex shrink-0 items-center gap-3">
@@ -97,14 +97,16 @@ export function DashboardLayout({
         </div>
       )}
 
-      <div className="relative z-10 grid min-h-0 flex-1 grid-cols-1 gap-4 p-3 xl:grid-cols-[minmax(0,1fr)_280px]">
-        <main className="scroll-area flex min-h-0 flex-col gap-4 overflow-y-auto">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="scroll-area relative z-10 grid min-h-0 flex-1 grid-cols-1 grid-rows-[max-content_max-content] gap-4 overflow-y-auto p-3 xl:grid-cols-[minmax(0,1fr)_280px] xl:grid-rows-1 xl:overflow-hidden">
+        <main className={`flex min-h-max flex-col gap-4 p-2 xl:min-h-0 ${
+          tab === "history" ? "overflow-visible xl:scroll-area xl:overflow-y-auto" : "overflow-visible xl:overflow-hidden"
+        }`}>
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-3">
             <h1 className="text-xl font-semibold tracking-tight">Monitor sistem</h1>
             <TabPills tabs={tabs} active={tab} onChange={onTab} />
           </div>
 
-          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          <div className="grid shrink-0 grid-cols-2 gap-3 xl:grid-cols-4">
             <Kpi
               label="CPU"
               value={snapshot ? formatPercent(snapshot.cpu.globalUsage, 1) : "—"}
@@ -150,13 +152,13 @@ export function DashboardLayout({
           {snapshot && tab === "overview" && <Overview snapshot={snapshot} history={history} />}
 
           {snapshot && tab === "processes" && (
-            <Panel className="flex h-[480px] flex-col">
+            <Panel className="flex min-h-[420px] flex-col xl:min-h-0 xl:flex-1">
               <ProcessTable processes={snapshot.processes} totalCount={snapshot.processCount} />
             </Panel>
           )}
 
           {snapshot && tab === "ports" && (
-            <Panel className="flex h-[480px] flex-col">
+            <Panel className="flex min-h-[420px] flex-col xl:min-h-0 xl:flex-1">
               <PortTable ports={snapshot.ports} error={snapshot.portError} />
             </Panel>
           )}
@@ -164,8 +166,8 @@ export function DashboardLayout({
           {tab === "history" && <HistoryPanel />}
         </main>
 
-        <aside className="scroll-area flex min-h-0 flex-col gap-4 overflow-y-auto">
-          <Panel>
+        <aside className="flex min-h-max flex-col gap-4 overflow-visible p-2 xl:min-h-0 xl:overflow-hidden">
+          <Panel className="shrink-0">
             <CardTitle title="Info sistem" />
             <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
               <Info k="Host" v={snapshot?.hostname ?? "—"} />
@@ -182,17 +184,19 @@ export function DashboardLayout({
             )}
           </Panel>
 
-          <Panel>
+          <Panel className="flex flex-col xl:min-h-0 xl:flex-1 xl:overflow-hidden">
             <CardTitle title="Disk" />
-            <ul className="flex flex-col gap-3">
-              {snapshot?.disks.map((d) => <DiskRow key={d.mountPoint} disk={d} />)}
-              {snapshot && snapshot.disks.length === 0 && (
-                <li className="text-xs" style={{ color: "var(--muted)" }}>Tidak ada disk terdeteksi.</li>
-              )}
-            </ul>
+            <div className="overflow-visible xl:min-h-0 xl:flex-1 xl:overflow-y-auto">
+              <ul className="flex flex-col gap-3">
+                {snapshot?.disks.map((d) => <DiskRow key={d.mountPoint} disk={d} />)}
+                {snapshot && snapshot.disks.length === 0 && (
+                  <li className="text-xs" style={{ color: "var(--muted)" }}>Tidak ada disk terdeteksi.</li>
+                )}
+              </ul>
+            </div>
           </Panel>
 
-          <Panel>
+          <Panel className="shrink-0">
             <CardTitle title="Proses teratas (CPU)" />
             <ul className="flex flex-col gap-2 text-xs">
               {snapshot &&
@@ -223,17 +227,19 @@ function worstDisk(snapshot: Snapshot): DiskMetrics | null {
 function Overview({ snapshot, history }: { snapshot: Snapshot; history: LayoutProps["history"] }) {
   const { memory } = snapshot;
   return (
-    <>
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Panel>
+    <div className="flex min-h-max flex-col gap-4 xl:min-h-0 xl:flex-1">
+      <div className="grid gap-4 lg:grid-cols-2 xl:min-h-0 xl:flex-[3]">
+        <Panel className="flex flex-col xl:min-h-0 xl:overflow-hidden">
           <CardTitle title="Penggunaan per core" right={<Pill>{formatPercent(snapshot.cpu.globalUsage, 1)} total</Pill>} />
-          <BarChart values={snapshot.cpu.perCore} accent={C.accent} />
+          <div className="h-[150px] xl:h-full xl:min-h-0">
+            <BarChart values={snapshot.cpu.perCore} accent={C.accent} height="100%" />
+          </div>
         </Panel>
 
-        <Panel>
+        <Panel className="flex flex-col xl:min-h-0 xl:overflow-hidden">
           <CardTitle title="Memori" right={<Pill>{formatBytes(memory.totalBytes)}</Pill>} />
-          <div className="flex items-center gap-5">
-            <div className="relative shrink-0">
+          <div className="flex items-center gap-5 xl:min-h-0 xl:flex-1">
+            <div className="relative h-[150px] w-[150px] shrink-0 xl:aspect-square xl:h-full xl:w-auto xl:max-h-[150px]">
               <DonutChart
                 size={150}
                 thickness={16}
@@ -247,7 +253,7 @@ function Overview({ snapshot, history }: { snapshot: Snapshot; history: LayoutPr
                 <span className="text-[10px]" style={{ color: "var(--muted)" }}>terpakai</span>
               </div>
             </div>
-            <ul className="flex flex-1 flex-col gap-3 text-sm">
+            <ul className="flex min-w-0 flex-1 flex-col gap-3 text-sm">
               <Legend color={C.accent} label="Terpakai" value={formatBytes(memory.usedBytes)} />
               <Legend color={C.ok} label="Tersedia" value={formatBytes(memory.availableBytes)} />
               <Legend label="Swap" value={`${formatBytes(memory.swapUsedBytes)} / ${formatBytes(memory.swapTotalBytes)}`} />
@@ -256,9 +262,9 @@ function Overview({ snapshot, history }: { snapshot: Snapshot; history: LayoutPr
         </Panel>
       </div>
 
-      <Panel>
+      <Panel className="flex flex-col gap-5 xl:min-h-0 xl:flex-[2] xl:overflow-hidden">
         <CardTitle title="Riwayat CPU & RAM" right={<span className="text-[11px]" style={{ color: "var(--muted)" }}>{history.cpu.length} sampel terakhir</span>} />
-        <div className="relative h-44">
+        <div className="relative h-44 xl:h-full xl:min-h-0">
           <Sparkline values={history.cpu} max={100} color={C.accent} className="absolute inset-0 h-full w-full" />
           <Sparkline values={history.ram} max={100} color={C.ram} className="absolute inset-0 h-full w-full" />
         </div>
@@ -267,7 +273,7 @@ function Overview({ snapshot, history }: { snapshot: Snapshot; history: LayoutPr
           <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: C.ram }} />RAM</span>
         </div>
       </Panel>
-    </>
+    </div>
   );
 }
 

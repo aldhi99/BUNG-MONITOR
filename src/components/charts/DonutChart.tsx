@@ -37,7 +37,7 @@ export function DonutChart({ slices, size = 150, thickness = 16 }: DonutChartPro
   });
 
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" role="img" aria-label="Diagram donat">
+    <svg viewBox={`0 0 ${size} ${size}`} className="h-full w-full -rotate-90" role="img" aria-label="Diagram donat">
       <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--track)" strokeWidth={thickness} />
       {arcs}
     </svg>
