@@ -111,6 +111,8 @@ function themeVariables(background: string): Record<string, string> {
 export function applyAppearance(appearance: Appearance): void {
   const root = document.documentElement;
   root.dataset.template = appearance.template;
+  // Native select/spinner mengikuti tema terang/gelap yang dipilih.
+  root.style.colorScheme = luminance(hexToRgb(appearance.background)) < 0.35 ? "dark" : "light";
   for (const [name, value] of Object.entries(themeVariables(appearance.background))) {
     root.style.setProperty(name, value);
   }

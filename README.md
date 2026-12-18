@@ -16,7 +16,7 @@ Dibangun dengan **Tauri v2** (backend Rust + `sysinfo`, `netstat2`, `rusqlite`) 
 
 ### Proses & port
 
-- Tab **Proses**: 50 teratas berdasarkan CPU + 50 teratas berdasarkan RAM, digabung tanpa duplikat. Cari nama/PID, urutkan, dan hentikan proses lewat tombol **Hentikan** + konfirmasi kedua. Tampilan dibatasi 150 baris.
+- Tab **Proses**: 50 teratas berdasarkan CPU + 50 teratas berdasarkan RAM, digabung tanpa duplikat. Cari nama/PID, urutkan, dan hentikan proses lewat tombol **Hentikan** + konfirmasi kedua. Klik baris untuk mengunci daftar saat refresh dijeda, sehingga PID tidak bergeser saat memilih; lepas kunci kapan saja. Tampilan dibatasi 150 baris.
 - Tab **Port**: socket TCP/UDP IPv4/IPv6 via `netstat2`, maksimal 500 socket. Filter protokol, state `LISTEN`/`ESTABLISHED`, cari port/PID/nama proses, serta tampil PID + nama proses pemilik. Gagal membaca port tidak menggagalkan metrik lain; error muncul terpisah.
 
 ### Riwayat & laporan

@@ -138,7 +138,7 @@ function Select({
   children: ReactNode;
 }) {
   return (
-    <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className="field px-1.5 py-1 text-xs">
+    <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className="field px-1.5 py-1 pr-6 text-xs">
       {children}
     </select>
   );

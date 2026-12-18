@@ -96,7 +96,7 @@ export function SettingsPanel({ config, error, onSave, appearance, onSaveAppeara
                 aria-label="Warna latar kustom"
                 value={draftAppearance.background}
                 onChange={(e) => setDraftAppearance((prev) => ({ ...prev, background: e.target.value }))}
-                className="h-7 w-9 cursor-pointer rounded border-0 bg-transparent p-0"
+                className="field h-8 w-10 cursor-pointer p-0.5"
               />
               Kustom
             </label>
@@ -118,7 +118,7 @@ export function SettingsPanel({ config, error, onSave, appearance, onSaveAppeara
           <select
             value={draftConfig.intervalMs}
             onChange={(e) => setDraftConfig((prev) => ({ ...prev, intervalMs: Number(e.target.value) }))}
-            className="field px-2.5 py-1.5 text-xs"
+            className="field px-2.5 py-1.5 pr-7 text-xs"
           >
             {INTERVAL_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
